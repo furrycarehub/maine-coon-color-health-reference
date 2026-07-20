@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filterable Maine Coon coat-color, eye-color, care, and breeder-screening reference.">
+  <title>Maine Coon Color & Health Screening Reference</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-soft: #eef5f2;
+      --ink: #17211e;
+      --muted: #5b6863;
+      --line: #d8e2de;
+      --accent: #236955;
+      --accent-dark: #174b3d;
+      --warning-bg: #fff7df;
+      --warning-line: #e8cc77;
+      --danger-bg: #fff0ef;
+      --danger-line: #e1a09a;
+      --shadow: 0 14px 35px rgba(27, 59, 49, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--accent-dark); text-underline-offset: 3px; }
+    button, input, select { font: inherit; }
+    .wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255,255,255,.22), transparent 32%),
+        linear-gradient(135deg, #174b3d, #2c7963);
+      color: white;
+      padding: 58px 0 50px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.08);
+    }
+    h1 { max-width: 820px; margin: 18px 0 12px; font-size: clamp(2rem, 5vw, 4.15rem); line-height: 1.03; letter-spacing: -.045em; }
+    .lede { max-width: 830px; margin: 0; color: rgba(255,255,255,.88); font-size: clamp(1rem, 1.5vw, 1.18rem); }
+    .header-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .header-links a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .header-links a:hover { background: rgba(255,255,255,.19); }
+
+    main { padding: 34px 0 60px; }
+    section { margin: 0 0 30px; }
+    h2 { margin: 0 0 14px; font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -.025em; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .section-intro { color: var(--muted); max-width: 900px; margin: -6px 0 18px; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .quick-item { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .quick-item strong { display: block; margin-bottom: 5px; }
+    .quick-item span { color: var(--muted); font-size: .94rem; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244,247,246,.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(27,59,49,.08);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    label { display: block; font-size: .76rem; font-weight: 750; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .045em; }
+    input, select {
+      width: 100%;
+      border: 1px solid #bdcbc5;
+      background: white;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 11px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(35,105,85,.12); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button.secondary { background: white; color: var(--accent-dark); border-color: #b9c9c3; }
+    button:hover { filter: brightness(.96); }
+    #resultCount { color: var(--muted); font-size: .92rem; }
+
+    .table-shell { overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 1120px; }
+    caption { text-align: left; padding: 18px 18px 8px; font-weight: 800; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #eaf2ef;
+      color: #24463b;
+      font-size: .77rem;
+      text-transform: uppercase;
+      letter-spacing: .035em;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    th::after { content: " ↕"; color: #7f958d; font-weight: 400; }
+    tbody tr:hover { background: #f8fbfa; }
+    tbody tr[data-featured="true"] { background: #fffdf6; }
+    tbody tr[hidden] { display: none; }
+    td:first-child { font-weight: 800; min-width: 180px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+    .pill.yes { background: #e9f7ef; border-color: #acd7bd; }
+    .pill.caution { background: var(--warning-bg); border-color: var(--warning-line); }
+    .pill.alert { background: var(--danger-bg); border-color: var(--danger-line); }
+    .small { color: var(--muted); font-size: .9rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card p { margin: 6px 0 0; color: var(--muted); }
+
+    .checklist-table { min-width: 900px; }
+    .checklist-table th { cursor: default; }
+    .checklist-table th::after { content: ""; }
+
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px; margin-bottom: 9px; }
+    summary { cursor: pointer; font-weight: 800; }
+    details p { margin: 9px 0 0; color: var(--muted); }
+
+    .source-note { font-size: .92rem; color: var(--muted); }
+    .sources { padding-left: 20px; }
+    .sources li { margin: 8px 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 900px) {
+      .quick-grid, .cards { grid-template-columns: 1fr 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      header { padding-top: 42px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 20px, 1240px); }
+      .quick-grid, .cards, .filters { grid-template-columns: 1fr; }
+      .toolbar { position: static; }
+      .actions { align-items: flex-start; }
+    }
+    @media print {
+      header { padding: 28px 0; background: white; color: black; border-bottom: 2px solid #333; }
+      .lede { color: #333; }
+      .header-links, .toolbar, .button-row { display: none !important; }
+      body { background: white; }
+      .wrap { width: 100%; }
+      .table-shell, .card, .callout { box-shadow: none; }
+      .table-shell { overflow: visible; }
+      table { min-width: 0; font-size: 9px; }
+      th { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Standalone lookup tool · 25 variants</div>
+      <h1>Maine Coon Color, Eye & Health Screening Reference</h1>
+      <p class="lede">Filter coat variants, distinguish common patterns, check where blue or odd eyes are permitted, and see which breeder records and veterinary screenings matter most.</p>
+      <nav class="header-links" aria-label="Page sections">
+        <a href="#quick-reference">Quick reference</a>
+        <a href="#color-lookup">Color lookup</a>
+        <a href="#screening">Screening checklist</a>
+        <a href="#faq">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="quick-reference" class="callout" aria-labelledby="quick-title">
+      <h2 id="quick-title">Quick Reference</h2>
+      <p class="section-intro">Use these four rules before filtering the table.</p>
+      <div class="quick-grid">
+        <div class="quick-item"><strong>White is a color, not a separate breed</strong><span>A white Maine Coon should still match the same breed type, temperament expectations, and health-screening priorities as other Maine Coons.</span></div>
+        <div class="quick-item"><strong>Blue eyes are not automatic</strong><span>Maine Coons may have gold-to-green eyes; TICA permits blue or odd eyes in white and/or particolor cats.</span></div>
+        <div class="quick-item"><strong>All-white + blue eyes changes the checklist</strong><span>Ask a veterinarian about objective hearing testing, especially when one or both eyes are blue.</span></div>
+        <div class="quick-item"><strong>Color never replaces health evidence</strong><span>Pedigree, price, or rarity claims do not substitute for HCM, SMA, joint, vaccination, and veterinary records.</span></div>
+      </div>
+    </section>
+
+    <section id="color-lookup" aria-labelledby="lookup-title">
+      <h2 id="lookup-title">Color & Pattern Lookup</h2>
+      <p class="section-intro">The table expands the core color variations into a practical identification and care matrix. “Blue” means dilute grey in cat-fancy terminology; “particolor” means a recognized color or pattern combined with white.</p>
+
+      <div class="toolbar" aria-label="Table filters">
+        <div class="filters">
+          <div>
+            <label for="searchBox">Search</label>
+            <input id="searchBox" type="search" placeholder="Try: white, smoke, mackerel, silver…" autocomplete="off">
+          </div>
+          <div>
+            <label for="familyFilter">Color family</label>
+            <select id="familyFilter">
+              <option value="">All families</option>
+              <option>Solid</option>
+              <option>Bi-color</option>
+              <option>Tabby</option>
+              <option>Silver tabby</option>
+              <option>Smoke</option>
+              <option>Parti-color</option>
+              <option>Parti-color & white</option>
+            </select>
+          </div>
+          <div>
+            <label for="whiteFilter">White coverage</label>
+            <select id="whiteFilter">
+              <option value="">Any coverage</option>
+              <option>Full</option>
+              <option>Present</option>
+              <option>None</option>
+            </select>
+          </div>
+          <div>
+            <label for="eyeFilter">Blue/odd eyes permitted</label>
+            <select id="eyeFilter">
+              <option value="">Either</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <span id="resultCount" aria-live="polite">25 of 25 variants shown</span>
+          <div class="button-row">
+            <button id="resetButton" class="secondary" type="button">Reset filters</button>
+            <button id="csvButton" type="button">Download filtered CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-shell">
+        <table id="colorTable">
+          <caption>Click a column heading to sort. Filtered rows can be exported as CSV.</caption>
+          <thead>
+            <tr>
+              <th data-col="0" scope="col">Variant</th>
+              <th data-col="1" scope="col">Family</th>
+              <th data-col="2" scope="col">Base color</th>
+              <th data-col="3" scope="col">Pattern / identifier</th>
+              <th data-col="4" scope="col">White coverage</th>
+              <th data-col="5" scope="col">TICA blue/odd-eye allowance</th>
+              <th data-col="6" scope="col">Hearing-screen note</th>
+              <th data-col="7" scope="col">Pale-skin / UV note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-family="Solid" data-white="Full" data-eye="Yes" data-featured="true"><td>Solid White</td><td>Solid</td><td>White</td><td>No visible colored patches or tabby pattern</td><td><span class="pill">Full</span></td><td><span class="pill yes">Yes</span></td><td><span class="pill alert">Priority rises with blue eyes</span><div class="small">Discuss BAER testing with a veterinarian.</div></td><td><span class="pill caution">Higher attention</span><div class="small">Monitor pale ears, nose and eyelids; manage strong UV exposure.</div></td></tr>
+            <tr data-family="Solid" data-white="None" data-eye="No"><td>Solid Black</td><td>Solid</td><td>Black</td><td>Even black coat without white markings</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine; no all-white coat flag</td><td>Routine</td></tr>
+            <tr data-family="Solid" data-white="None" data-eye="No"><td>Solid Blue</td><td>Solid</td><td>Blue (grey)</td><td>Even slate-grey coat without white</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine; no all-white coat flag</td><td>Routine</td></tr>
+            <tr data-family="Solid" data-white="None" data-eye="No"><td>Solid Red</td><td>Solid</td><td>Red (orange)</td><td>Even warm orange-red appearance</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine; no all-white coat flag</td><td>Routine</td></tr>
+            <tr data-family="Solid" data-white="None" data-eye="No"><td>Solid Cream</td><td>Solid</td><td>Cream</td><td>Pale, diluted red/cream appearance</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine; no all-white coat flag</td><td>Check any very pale exposed skin as advised by a vet</td></tr>
+
+            <tr data-family="Bi-color" data-white="Present" data-eye="Yes"><td>Black & White</td><td>Bi-color</td><td>Black</td><td>Black coat combined with distinct white areas</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Depends on exposed non-pigmented ear/nose skin</td></tr>
+            <tr data-family="Bi-color" data-white="Present" data-eye="Yes"><td>Blue & White</td><td>Bi-color</td><td>Blue (grey)</td><td>Slate-grey coat combined with white</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Depends on exposed non-pigmented ear/nose skin</td></tr>
+            <tr data-family="Bi-color" data-white="Present" data-eye="Yes"><td>Red & White</td><td>Bi-color</td><td>Red (orange)</td><td>Orange-red coat combined with white</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Depends on exposed non-pigmented ear/nose skin</td></tr>
+            <tr data-family="Bi-color" data-white="Present" data-eye="Yes"><td>Cream & White</td><td>Bi-color</td><td>Cream</td><td>Pale cream coat combined with white</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Check pale exposed skin and manage intense UV</td></tr>
+
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Brown Classic Tabby</td><td>Tabby</td><td>Brown / black</td><td>Broad swirls and bullseye-like side markings</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Brown Mackerel Tabby</td><td>Tabby</td><td>Brown / black</td><td>Narrow, mostly vertical side stripes</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Blue Classic Tabby</td><td>Tabby</td><td>Blue (grey)</td><td>Blue-grey broad swirls on a lighter ground</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Blue Mackerel Tabby</td><td>Tabby</td><td>Blue (grey)</td><td>Blue-grey narrow side stripes</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Red Classic Tabby</td><td>Tabby</td><td>Red (orange)</td><td>Broad darker-red swirls on a warm ground</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Red Mackerel Tabby</td><td>Tabby</td><td>Red (orange)</td><td>Narrow darker-red side stripes</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Tabby" data-white="None" data-eye="No"><td>Cream Tabby</td><td>Tabby</td><td>Cream</td><td>Soft cream-on-cream tabby markings</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Check any very pale exposed skin as advised by a vet</td></tr>
+
+            <tr data-family="Silver tabby" data-white="None" data-eye="No"><td>Black Silver Classic Tabby</td><td>Silver tabby</td><td>Black silver</td><td>Dark broad swirls over a pale silver ground</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Silver tabby" data-white="None" data-eye="No"><td>Black Silver Mackerel Tabby</td><td>Silver tabby</td><td>Black silver</td><td>Dark narrow stripes over a pale silver ground</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Silver tabby" data-white="None" data-eye="No"><td>Blue Silver Tabby</td><td>Silver tabby</td><td>Blue silver</td><td>Blue-grey tabby markings over a cool silver ground</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+
+            <tr data-family="Smoke" data-white="None" data-eye="No"><td>Black Smoke</td><td>Smoke</td><td>Black</td><td>Dark outer coat with pale/silver hair roots visible when parted</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Smoke" data-white="None" data-eye="No"><td>Blue Smoke</td><td>Smoke</td><td>Blue (grey)</td><td>Blue-grey outer coat with pale/silver roots</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+
+            <tr data-family="Parti-color" data-white="None" data-eye="No"><td>Tortoiseshell</td><td>Parti-color</td><td>Black + red</td><td>Intermingled or patched black and red</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Routine</td></tr>
+            <tr data-family="Parti-color" data-white="None" data-eye="No"><td>Blue-Cream</td><td>Parti-color</td><td>Blue + cream</td><td>Intermingled or patched blue-grey and cream</td><td><span class="pill">None</span></td><td><span class="pill">No</span></td><td>Routine</td><td>Check any very pale exposed skin as advised by a vet</td></tr>
+            <tr data-family="Parti-color & white" data-white="Present" data-eye="Yes"><td>Calico</td><td>Parti-color & white</td><td>Black + red + white</td><td>Distinct black and red patches on a white ground</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Depends on exposed non-pigmented ear/nose skin</td></tr>
+            <tr data-family="Parti-color & white" data-white="Present" data-eye="Yes"><td>Dilute Calico</td><td>Parti-color & white</td><td>Blue + cream + white</td><td>Blue-grey and cream patches on a white ground</td><td><span class="pill">Present</span></td><td><span class="pill yes">Yes</span></td><td>No all-white flag from coat alone</td><td>Check pale exposed skin and manage intense UV</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Background terminology was compiled from and expanded on <a href="https://furrycarehub.com/white-maine-coon-kitten/">this guide to white Maine Coon kittens</a>.</p>
+    </section>
+
+    <section aria-labelledby="decode-title">
+      <h2 id="decode-title">How to Decode a Listing</h2>
+      <div class="cards">
+        <article class="card"><h3>“Blue” does not mean blue pigment</h3><p>In cat terminology, blue describes a diluted grey coat. “Blue & white” is therefore grey plus white.</p></article>
+        <article class="card"><h3>“Smoke” is an undercoat effect</h3><p>A smoke cat looks darker from the surface, but the hair roots are pale or silver when the coat is parted.</p></article>
+        <article class="card"><h3>Pattern is separate from breed</h3><p>Classic, mackerel and silver describe coat pattern or color expression; they do not create a separate Maine Coon breed.</p></article>
+      </div>
+    </section>
+
+    <section id="screening" aria-labelledby="screening-title">
+      <h2 id="screening-title">Breeder & Veterinary Screening Checklist</h2>
+      <p class="section-intro">Ask for named records, dates, laboratories and the tested parent’s identity. A verbal “health tested” claim is not enough.</p>
+      <div class="table-shell">
+        <table class="checklist-table">
+          <thead><tr><th scope="col">Check</th><th scope="col">What to request</th><th scope="col">Why it matters</th><th scope="col">Important limitation</th></tr></thead>
+          <tbody>
+            <tr><td>HCM DNA: MYBPC3-A31P</td><td>Copies of both parents’ laboratory results</td><td>Identifies the known Maine Coon-associated A31P variant</td><td>A negative DNA result does not rule out every cause of HCM.</td></tr>
+            <tr><td>Cardiac echocardiogram</td><td>Dated cardiology reports for breeding parents</td><td>Looks for structural heart disease beyond a single DNA variant</td><td>Results represent the examination date; periodic reevaluation may be recommended.</td></tr>
+            <tr><td>SMA DNA</td><td>Both parents’ SMA genotypes</td><td>Identifies affected cats and carriers of an autosomal-recessive Maine Coon disorder</td><td>Carrier status is not the same as being clinically affected; breeding pair compatibility matters.</td></tr>
+            <tr><td>PK deficiency DNA</td><td>Laboratory results if included in the breeder’s panel</td><td>TICA notes that PK deficiency screening is increasingly used by Maine Coon breeders</td><td>Confirm the actual test and result rather than accepting “full panel” wording.</td></tr>
+            <tr><td>Hip dysplasia screening</td><td>Parent hip radiographs and interpreting body/registry, where available</td><td>Maine Coons are a large breed and breeders may screen hips by X-ray</td><td>A kitten’s future joint health cannot be guaranteed from parent results alone.</td></tr>
+            <tr><td>Patella evaluation</td><td>Veterinary physical-exam or imaging record</td><td>Some breeders screen for luxating patella</td><td>Methods and reporting systems vary by country.</td></tr>
+            <tr><td>Hearing evaluation for all-white kittens</td><td>Ask whether BAER testing is available, especially with one or two blue eyes</td><td>Congenital deafness occurs more often in all-white cats and rises with blue-eye status</td><td>Behavioral response to sound cannot reliably detect one-sided deafness.</td></tr>
+            <tr><td>Routine kitten records</td><td>Vaccines, deworming/parasite plan, veterinary exam, microchip and contract</td><td>Confirms basic preventive care and traceability</td><td>Requirements differ by age, location and travel status.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Troubleshooting & FAQ</h2>
+      <details><summary>A listing says “rare white smoke.” Is that the same as solid white?</summary><p>No. “Smoke” describes pale or silver hair roots under a darker outer coat. Solid white has no visible colored outer coat. Ask for clear daylight photos and the registered color description.</p></details>
+      <details><summary>Can a white Maine Coon have gold or green eyes?</summary><p>Yes. White does not automatically mean blue-eyed. TICA permits blue or odd eyes in whites and/or particolors, while other Maine Coons commonly have gold-to-green eyes.</p></details>
+      <details><summary>Does a blue-eyed white kitten have to be deaf?</summary><p>No. The risk is higher, but it is not certain. Objective hearing assessment is more useful than assuming hearing status from appearance.</p></details>
+      <details><summary>Is a DNA-clear HCM result enough?</summary><p>No. The available Maine Coon DNA test targets the A31P variant, and HCM can occur without that variant. Breeder cardiac screening should include appropriate echocardiography as advised by veterinary professionals.</p></details>
+      <details><summary>How often should the coat be combed?</summary><p>CFA recommends combing two or three times weekly to manage shedding, hairballs and matting. Individual coat texture can require more frequent care.</p></details>
+      <details><summary>What should I do about sun exposure?</summary><p>White or pale non-pigmented skin is more susceptible to solar dermatitis, particularly around the ears, nose and eyelids. Discuss safe UV management with a veterinarian; do not apply human sunscreen without veterinary guidance.</p></details>
+    </section>
+
+    <section aria-labelledby="sources-title">
+      <h2 id="sources-title">Reference Basis</h2>
+      <ul class="sources">
+        <li><a href="https://tica.org/breed/maine-coon/">The International Cat Association — Maine Coon breed profile</a>: traditional colors, patterns, eye-color allowances, grooming and breeder screening.</li>
+        <li><a href="https://cfa.org/breed/maine-coon-cat/">The Cat Fanciers’ Association — Maine Coon Cat</a>: color classes, grooming frequency and health-screening context.</li>
+        <li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ask-elizabeth-white-cats-and-blindnessdeafness">Cornell Feline Health Center — white cats and congenital deafness</a>.</li>
+        <li><a href="https://vgl.ucdavis.edu/test/maine-coon-hcm">UC Davis VGL — HCM in Maine Coons</a>: A31P test scope and limitations.</li>
+        <li><a href="https://vgl.ucdavis.edu/test/maine-coon-sma">UC Davis VGL — SMA in Maine Coon cats</a>.</li>
+        <li><a href="https://vcahospitals.com/know-your-pet/solar-dermatitis-in-cats">VCA Animal Hospitals — solar dermatitis in cats</a>.</li>
+      </ul>
+      <p class="source-note"><strong>Scope note:</strong> This page is a practical identification and screening reference, not a diagnosis, breed registration certificate, price guide, or substitute for veterinary advice. Registry terminology can differ; verify the rules of the registry relevant to your location and purpose.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Single-file static reference · No frameworks · No external scripts · Print-friendly</div>
+  </footer>
+
+  <script>
+    (() => {
+      const table = document.getElementById('colorTable');
+      const body = table.tBodies[0];
+      const rows = Array.from(body.rows);
+      const searchBox = document.getElementById('searchBox');
+      const familyFilter = document.getElementById('familyFilter');
+      const whiteFilter = document.getElementById('whiteFilter');
+      const eyeFilter = document.getElementById('eyeFilter');
+      const resultCount = document.getElementById('resultCount');
+      const resetButton = document.getElementById('resetButton');
+      const csvButton = document.getElementById('csvButton');
+      let sortColumn = -1;
+      let sortDirection = 1;
+
+      const visibleRows = () => rows.filter(row => !row.hidden);
+
+      function applyFilters() {
+        const query = searchBox.value.trim().toLowerCase();
+        const family = familyFilter.value;
+        const white = whiteFilter.value;
+        const eye = eyeFilter.value;
+
+        rows.forEach(row => {
+          const textMatch = !query || row.textContent.toLowerCase().includes(query);
+          const familyMatch = !family || row.dataset.family === family;
+          const whiteMatch = !white || row.dataset.white === white;
+          const eyeMatch = !eye || row.dataset.eye === eye;
+          row.hidden = !(textMatch && familyMatch && whiteMatch && eyeMatch);
+        });
+        resultCount.textContent = `${visibleRows().length} of ${rows.length} variants shown`;
+      }
+
+      [searchBox, familyFilter, whiteFilter, eyeFilter].forEach(control => {
+        control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', applyFilters);
+      });
+
+      resetButton.addEventListener('click', () => {
+        searchBox.value = '';
+        familyFilter.value = '';
+        whiteFilter.value = '';
+        eyeFilter.value = '';
+        applyFilters();
+        searchBox.focus();
+      });
+
+      table.tHead.addEventListener('click', event => {
+        const header = event.target.closest('th[data-col]');
+        if (!header) return;
+        const col = Number(header.dataset.col);
+        sortDirection = sortColumn === col ? -sortDirection : 1;
+        sortColumn = col;
+        const sorted = [...rows].sort((a, b) => {
+          const av = a.cells[col].innerText.trim();
+          const bv = b.cells[col].innerText.trim();
+          return av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' }) * sortDirection;
+        });
+        sorted.forEach(row => body.appendChild(row));
+      });
+
+      csvButton.addEventListener('click', () => {
+        const headerCells = Array.from(table.tHead.rows[0].cells).map(cell => cell.innerText.trim());
+        const data = visibleRows().map(row => Array.from(row.cells).map(cell => cell.innerText.trim()));
+        const csv = [headerCells, ...data]
+          .map(line => line.map(value => `"${value.replace(/"/g, '""')}"`).join(','))
+          .join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'maine-coon-color-reference-filtered.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
